@@ -47,7 +47,7 @@ export default function StarRating({
             )
          })}
          <If condition={total_rating_feedbacks}>
-            <span className={`${poppins.className} font-semibold text-sm text-black text-opacity-50 inline-block ml-2`}>
+            <span className={`${poppins.className} font-semibold text-sm text-black text-opacity-70 inline-block ml-2`}>
                ({total_rating_feedbacks})
             </span>
          </If>

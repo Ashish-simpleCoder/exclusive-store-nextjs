@@ -97,9 +97,9 @@ ProductCard.Title = function Title(props: ComponentProps<'h4'>) {
    const { className, children, ...rest } = props
 
    return (
-      <h4 className={cn(poppins.className, 'font-medium leading-6 mb-2', className)} {...rest}>
+      <h3 className={cn(poppins.className, 'font-medium leading-6 mb-2', className)} {...rest}>
          {title}
-      </h4>
+      </h3>
    )
 }
 
@@ -110,7 +110,7 @@ ProductCard.PriceSection = function PriceSection(props: { className?: string }) 
    return (
       <div className={cn('prices flex gap-3', className)}>
          <p className={cn(poppins.className, 'font-medium text-red-secondary leading-6')}>${product?.price}</p>
-         <p className={cn(poppins.className, 'font-medium text-black text-opacity-50 leading-6 line-through')}>
+         <p className={cn(poppins.className, 'font-medium text-black text-opacity-70 leading-6 line-through')}>
             ${product?.old_price}
          </p>
       </div>
