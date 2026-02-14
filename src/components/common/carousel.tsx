@@ -57,7 +57,7 @@ export default function Carousel({
          })}
          renderIndicator={(onClick, isSelected, index, label) => {
             return (
-               <div
+               <li
                   className={cn(
                      'p-[2px] bg-white opacity-50 rounded-full inline-block mx-3 cursor-pointer',
                      isSelected && 'opacity-100',
@@ -66,7 +66,7 @@ export default function Carousel({
                   onClick={onClick}
                >
                   {isSelected && <span className='block w-[10px] h-[10px] bg-[#DB4444] rounded-full'></span>}
-               </div>
+               </li>
             )
          }}
          {...rest}

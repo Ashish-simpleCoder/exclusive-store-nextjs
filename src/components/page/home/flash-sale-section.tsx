@@ -14,11 +14,13 @@ import Button from '@/components/ui/button-3'
 
 // server actions
 import getFlashSaleProducts from '@/server-actions/get-flash-sale-products'
+import { Product } from '@/types'
 
-export default function FlashSaleSection() {
+export default function FlashSaleSection({ initialData }: { initialData: Product[] }) {
    const { data } = useQuery({
       queryKey: ['product', 'flash-sale'],
       queryFn: getFlashSaleProducts,
+      initialData,
    })
 
    return (

@@ -15,10 +15,22 @@ import BestSellingProductsSection from '@/components/page/home/best-selling-prod
 import ProductCategory from '@/components/page/home/product-category'
 import NewArrival from '@/components/page/home/new-arrrival'
 import PerksSection from '@/components/page/home/perks-section'
+import { cache } from 'react'
+import getFlashSaleProducts from '@/server-actions/get-flash-sale-products'
 
-export const dynamic = 'force-dynamic'
+export const dynamic = 'force-static'
+export const revalidate = 10800
 
-export default function Home() {
+const getFlashProducts = cache(getFlashSaleProducts)
+getFlashProducts()
+
+const getCarousalProducts = cache(() =>
+   fetch(new URL('/api/get-banner-product', process.env.NEXT_URL)).then((res) => res.json())
+)
+getCarousalProducts()
+
+export default async function Home() {
+   const intialFlashSaleData = await getFlashProducts()
    return (
       <main className='flex min-h-screen flex-col items-center'>
          <Container As='section' className='home-banner max-xl:w-full flex max-lg:flex-col-reverse py-10'>
@@ -28,7 +40,7 @@ export default function Home() {
             </AppErrorBoundary>
          </Container>
          <Flex dir='col'>
-            <FlashSaleSection />
+            <FlashSaleSection initialData={intialFlashSaleData} />
             <ProductCategory />
             <BestSellingProductsSection />
             <NewArrival />
@@ -69,13 +81,13 @@ function BannerLinks() {
 }
 
 async function ProductCarousal() {
-   const res = await fetch(new URL('/api/get-banner-product', process.env.NEXT_URL)).then((res) => res.json())
+   const res = await getCarousalProducts()
    const data: Product[] = Array.isArray(res.products) ? res.products.slice(0, 5) : []
 
    return (
       <div className='product-carousal lg:w-[calc(100%-13.5rem)] lg:pl-10'>
          <Carousel
-            items={data.map((p) => {
+            items={data.map((p, idx) => {
                return (
                   <div
                      key={p.id}
@@ -105,7 +117,15 @@ async function ProductCarousal() {
                      </div>
 
                      <div className='w-[300px] lg:w-[500px]'>
-                        <Image src={p.image} alt={p.title} width='500' height='300' objectFit='contain' />
+                        <Image
+                           loading='eager'
+                           fetchPriority={idx == 0 ? 'high' : 'low'}
+                           src={p.image}
+                           alt={p.title}
+                           width='500'
+                           height='300'
+                           objectFit='contain'
+                        />
                      </div>
                   </div>
                )
